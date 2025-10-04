@@ -1,0 +1,129 @@
+Create a complete Flutter educational quiz application with the following specifications:
+
+TECHNOLOGY STACK:
+- Flutter 3.0+
+- Dart 2.17+
+- Google Gemini API for AI content generation
+- Firebase Authentication for login/signup
+- Cloud Firestore for data storage
+
+APP STRUCTURE:
+
+1. AUTHENTICATION MODULE:
+   - Create a beautiful login screen with:
+     * Email TextField with validation
+     * Password TextField with obscure text
+     * Login Button
+     * "Don't have an account? Sign Up" text button
+   - Create a signup screen with:
+     * Name TextField
+     * Email TextField
+     * Password TextField
+     * Confirm Password TextField
+     * Sign Up Button
+     * Error validation for all fields
+   - Implement Firebase Authentication for:
+     * User registration with email/password
+     * User login with email/password
+     * Password reset functionality
+     * Auto-login persistence
+
+2. MAIN QUIZ DASHBOARD:
+   - AppBar with user profile and logout option
+   - GridView showing quiz categories:
+     * Mathematics
+     * Science  
+     * History
+     * Geography
+     * General Knowledge
+     * Custom Category
+   - Each category card should show:
+     * Category icon
+     * Category name
+     * Progress indicator
+     * Number of available quizzes
+
+3. QUIZ GENERATION MODULE:
+   - Create a quiz generation screen with:
+     * Dropdown for category selection
+     * Dropdown for difficulty level (Easy, Medium, Hard)
+     * TextField for custom topic input
+     * Slider for number of questions (5-20)
+     * "Generate Quiz" button
+   - Integrate Gemini API with the following prompt structure:
+     ```
+     "Generate a quiz with {number} questions about {topic} at {difficulty} level. 
+     Format each question as JSON with:
+     - question: string
+     - options: list of 4 strings
+     - correct_answer: string
+     - explanation: string
+     Return only valid JSON array."
+     ```
+
+4. QUIZ PLAY SCREEN:
+   - Display one question at a time with:
+     * Question text
+     * 4 multiple choice options as cards
+     * Progress bar showing current question number
+     * Timer countdown (30 seconds per question)
+   - Implement answer selection logic:
+     * Change option color when selected
+     * Show correct/incorrect feedback
+     * Display explanation after answer
+     * Auto-proceed to next question after delay
+
+5. RESULTS SCREEN:
+   - Show final score and performance summary
+   - Display list of all questions with:
+     * User's answer
+     * Correct answer
+     * Explanation for each
+   - "Retry Quiz" and "New Quiz" buttons
+
+6. PROFILE SCREEN:
+   - User statistics:
+     * Total quizzes taken
+     * Average score
+     * Best category
+     * Progress over time chart
+   - Account management options
+
+FIREBASE INTEGRATION:
+- Set up Firebase project with:
+  * Authentication enabled for email/password
+  * Firestore database with collections:
+    - users (document: userID, fields: name, email, createdAt)
+    - quiz_results (document: autoID, fields: userID, category, score, timestamp, questions)
+    - user_progress (document: userID, fields: categories with progress percentages)
+
+GEMINI API INTEGRATION:
+- Use google_generative_ai package
+- Implement proper error handling for API calls
+- Add loading states during question generation
+- Cache generated questions to reduce API calls
+
+ADDITIONAL FEATURES:
+- Dark/light theme toggle
+- Offline capability for cached quizzes
+- Share quiz results functionality
+- Achievement system (badges for milestones)
+- Sound effects for correct/incorrect answers
+
+CODE STRUCTURE:
+- Use clean architecture with:
+  * models/ (User, Quiz, Question classes)
+  * services/ (AuthService, QuizService, GeminiService)
+  * providers/ (UserProvider, QuizProvider using Riverpod)
+  * widgets/ (reusable components)
+  * views/ (all screens)
+
+IMPLEMENTATION NOTES:
+- Use Riverpod for state management
+- Follow Material Design 3 guidelines
+- Make the app fully responsive for mobile and tablet
+- Add smooth animations between screens
+- Implement proper error handling throughout
+- Add comprehensive comments in code
+
+Generate the complete Flutter code structure with all necessary files, dependencies in pubspec.yaml, and implementation for all the above features. Include proper API error handling, loading states, and responsive UI design.
